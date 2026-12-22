@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+logs/
+MUJOCO_LOG.TXT
+.DS_Store
