@@ -4,9 +4,13 @@ A simulated rocket that taught itself to land. It controls its own throttle and 
 
 The rocket flies in [MuJoCo](https://mujoco.org/), a physics simulator, with full six-degree-of-freedom motion: it can move and rotate in every direction. The policy was trained with Proximal Policy Optimization (PPO).
 
+![The rocket descending onto the landing pad](media/landing.gif)
+
+Read the full write-up: [Precision Rocket Landing via Deep Reinforcement Learning](docs/rocket-landing-paper.pdf) (PDF)
+
 ![Height, vertical speed, and tilt during one landing](landing.png)
 
-*One landing by the trained policy. It brakes from over 5 m/s to under 1 m/s and corrects a 4.6° starting tilt.*
+*A separate test landing by the trained policy. It brakes from over 5 m/s to under 1 m/s and corrects a 4.6° starting tilt.*
 
 ## Results
 
@@ -25,6 +29,8 @@ A landing counts only if the rocket:
 - lands on the pad, which has a 4 m radius
 - is still upright 3 seconds later
 
+Our paper reports 95 of 100 landings. The table comes from a separate test written later, `landing_test.py`, which anyone can rerun with the policies in this repo.
+
 **What the policies don't do well:** they land softly and upright, but they don't steer to the center of the pad. From 12 m, policy 09 typically lands about 2.3 m from the center. That is why it misses more often when it starts farther away.
 
 ## Why reinforcement learning?
@@ -40,7 +46,23 @@ Rocket landings are usually guided by optimization, which calculates a fuel-effi
 | What it's rewarded for | Staying over the pad, slowing down, staying upright, using little control effort, and touching down gently |
 | The rocket | 3 m tall body, 320 kg, with up to 6,000 N of thrust |
 
+![The engine tilting to steer](media/engine-gimbal.gif)
+
+*The engine tilts to push the rocket sideways or turn it upright.*
+
 The simulation leaves out wind, air resistance, and the weight lost as fuel burns. The engine also responds instantly.
+
+## Training
+
+![Average reward per episode over about 7 million training steps](media/training-reward.png)
+
+*The reward stays near zero for about 1.5 million steps, then climbs as the policy learns to brake and stay upright. It dips twice along the way.*
+
+## More landings
+
+These clips show repeated landings from several camera angles. The simulation resets right after each touchdown.
+
+[Clip 1](media/landings-1.mp4) · [Clip 2](media/landings-2.mp4) · [Clip 3](media/landings-3.mp4) · [Clip 4](media/landings-4.mp4) · [Clip 5](media/landings-5.mp4)
 
 ## Run it
 
@@ -73,6 +95,8 @@ The "Success rate" printed during training counts every moment spent near the gr
 | `src/train.py` | PPO training |
 | `src/landing_test.py` | Landing test and plot |
 | `models/` | Two trained policies and their input scaling |
+| `docs/` | The project paper |
+| `media/` | Animations, video clips, and the training chart |
 
 ## Next steps
 
