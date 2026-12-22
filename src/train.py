@@ -62,4 +62,4 @@ model.save("models/rocket_ppo_6d_landing_pre_10_vertical")
 venv.save("models/rocket_vecnorm_landing_pre_10_vertical.pkl")  # << VERY IMPORTANT
 venv.close()
 
-print("✅ Training complete.")
+print("Training complete.")
