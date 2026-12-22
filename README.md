@@ -107,6 +107,6 @@ The "Success rate" printed during training counts every moment spent near the gr
 
 ## Team
 
-Built by Samarth Bhatt and Nick Kaefer as a machine learning course project.
+Built by Samarth Bhatt and Nick Kaefer as a project for Dr. Tan Bui-Thanh's COE 379L - Introduction to Machine Learning / Data Science class.
 
-AI was not used in the writing of any code. AI was used to structure the ReadME, organize files in the repository, and implement graphs and data collection.
+AI was not used in the writing of any code. AI was used to structure the ReadME, organize files in the repository, and implement graphs & data collection.
